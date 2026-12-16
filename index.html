@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>12/30までにしたいこと</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#f6e7c8; --bg2:#fdf6e3; --bg3:#f9e3d3;
+    --card:#fffdf7; --card-soft:#fdf3df;
+    --ink:#4a2c20; --ink-soft:#84614e;
+    --red:#d92b2b; --red-deep:#b81f26; --red-soft:#f2b8b0; --red-pale:#fdecea;
+    --gold:#c9a227; --gold-soft:#e3cb8a; --gold-pale:#faf0d2;
+    --pine:#2e7d5b; --pine-soft:#d9ecdf;
+    --line:#e6d0a4;
+    --input-bg:#fffef9;
+    --shadow:0 6px 20px rgba(184,31,38,.13);
+    --shadow-sm:0 2px 10px rgba(160,110,30,.13);
+    --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg1:#201410; --bg2:#2a1a12; --bg3:#1c1216;
+      --card:#2f2019; --card-soft:#3a281d;
+      --ink:#fdf0dc; --ink-soft:#dcbfa8;
+      --red:#ff6b5e; --red-deep:#ff8a7a; --red-soft:#7a3a32; --red-pale:#46261f;
+      --gold:#e3c15c; --gold-soft:#7a6230; --gold-pale:#403216;
+      --pine:#7fd8ab; --pine-soft:#23402f;
+      --line:#5f4430;
+      --input-bg:#271a13;
+      --shadow:0 6px 20px rgba(0,0,0,.4);
+      --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+    color:var(--ink);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36' viewBox='0 0 72 36'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='.20' stroke-width='1.2'%3E%3Ccircle cx='0' cy='36' r='34'/%3E%3Ccircle cx='0' cy='36' r='24'/%3E%3Ccircle cx='0' cy='36' r='14'/%3E%3Ccircle cx='72' cy='36' r='34'/%3E%3Ccircle cx='72' cy='36' r='24'/%3E%3Ccircle cx='72' cy='36' r='14'/%3E%3Ccircle cx='36' cy='0' r='34'/%3E%3Ccircle cx='36' cy='0' r='24'/%3E%3Ccircle cx='36' cy='0' r='14'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(165deg,var(--bg1),var(--bg2) 45%,var(--bg3));
+    background-size:72px 36px,100% 100%;
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  /* 紅白幕の帯 */
+  body::before{
+    content:"";position:fixed;top:0;left:0;right:0;height:12px;z-index:20;
+    background:repeating-linear-gradient(90deg,#d92b2b 0 34px,#fff8ec 34px 68px);
+    border-bottom:2px solid var(--gold);
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:36px 14px 48px}
+
+  /* ---------- header ---------- */
+  header{text-align:center;padding:14px 4px 4px;position:relative}
+  header>*:not(.sun){position:relative;z-index:1}
+  .sun{
+    position:absolute;left:50%;top:-64px;transform:translateX(-50%);
+    width:220px;height:220px;border-radius:50%;pointer-events:none;
+    background:
+      radial-gradient(circle,rgba(217,43,43,.30) 0 33%,rgba(242,140,40,.20) 34% 45%,transparent 46%),
+      repeating-conic-gradient(rgba(201,162,39,.20) 0 5deg,transparent 5deg 15deg);
+    -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);
+    mask-image:radial-gradient(circle,#000 52%,transparent 71%);
+  }
+  .deco{font-size:17px;letter-spacing:.35em;color:var(--red);user-select:none}
+  h1{
+    margin:8px 0 2px;font-family:var(--mincho);
+    font-size:clamp(20px,5.9vw,34px);font-weight:800;line-height:1.3;white-space:nowrap;
+    color:var(--ink);letter-spacing:.02em;text-shadow:0 1px 0 var(--gold-soft);
+  }
+  h1 .date{color:var(--red-deep)}
+  .mizuhiki{display:block;width:min(230px,72vw);height:auto;margin:4px auto 8px}
+  .subtitle{margin:0;font-size:13.5px;color:var(--ink-soft);font-weight:500;line-height:1.7}
+  .subtitle b{color:var(--red-deep)}
+
+  /* ---------- progress card ---------- */
+  .progress-card{
+    margin-top:18px;border:2px solid var(--gold);border-radius:18px;
+    padding:18px 18px 14px;box-shadow:var(--shadow);
+    background:
+      linear-gradient(90deg,var(--red),var(--gold),var(--red)) top/100% 5px no-repeat,
+      var(--card);
+  }
+  .progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .progress-label{font-weight:800;font-size:15px;font-family:var(--mincho);letter-spacing:.04em}
+  .progress-num{font-weight:800;font-size:15px;color:var(--red-deep);white-space:nowrap}
+  .progress-num .big{font-size:24px}
+  .bar{
+    margin-top:10px;height:16px;border-radius:999px;background:var(--gold-pale);
+    border:1.5px solid var(--gold-soft);overflow:hidden;position:relative;
+  }
+  .bar-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff3e0 12px 17px,var(--gold) 17px 24px);
+    transition:width .6s cubic-bezier(.22,1,.36,1);
+  }
+  .bar-heart{
+    position:absolute;top:50%;transform:translate(-50%,-52%);font-size:15px;
+    transition:left .6s cubic-bezier(.22,1,.36,1);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));
+  }
+  .progress-msg{margin:9px 0 0;font-size:13px;color:var(--ink-soft);font-weight:500;text-align:center}
+  .status-row{
+    margin-top:11px;padding-top:11px;border-top:1.5px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--ink-soft);font-weight:700;min-height:36px;
+  }
+  .status-dot{width:9px;height:9px;border-radius:50%;background:var(--pine);flex:none}
+  .status-dot.saving{background:#e8a020;animation:pulse 1s infinite}
+  .status-dot.error{background:#e0332b}
+  @keyframes pulse{50%{opacity:.35}}
+  .mini-btn{
+    font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;
+    border:1.5px solid var(--red-soft);background:var(--red-pale);color:var(--red-deep);
+    border-radius:999px;padding:7px 14px;min-height:36px;
+  }
+  .mini-btn:active{transform:scale(.96)}
+  .hide-done{
+    display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--card-soft);color:var(--ink-soft);
+    border-radius:999px;padding:7px 13px;min-height:36px;font-size:12.5px;font-weight:800;
+  }
+  .hide-done input{width:17px;height:17px;accent-color:var(--red);margin:0;cursor:pointer}
+
+  .all-done{
+    display:none;margin-top:16px;text-align:center;background:var(--pine-soft);
+    border:2px solid var(--gold);outline:2px solid var(--red-soft);outline-offset:3px;
+    border-radius:18px;padding:18px 14px;
+    font-family:var(--mincho);font-weight:800;font-size:17px;box-shadow:var(--shadow-sm);
+  }
+  .all-done.show{display:block;animation:pop .45s cubic-bezier(.22,1.4,.36,1)}
+  @keyframes pop{from{transform:scale(.92);opacity:0}}
+  .all-done p{margin:5px 0 0;font-size:13px;font-weight:500;color:var(--ink-soft);font-family:"M PLUS Rounded 1c",sans-serif}
+
+  /* ---------- sections ---------- */
+  section{margin-top:28px}
+  .sec-head{display:flex;align-items:center;gap:10px;padding:0 4px;margin-bottom:12px}
+  .sec-icon{
+    width:46px;height:46px;flex:none;display:grid;place-items:center;font-size:22px;
+    background:var(--card);border:2px solid var(--gold);border-radius:50%;
+    box-shadow:inset 0 0 0 3px var(--red-pale),var(--shadow-sm);
+  }
+  .sec-title{
+    font-family:var(--mincho);font-size:21px;font-weight:800;margin:0;line-height:1.25;letter-spacing:.06em;
+    border-bottom:3px solid;border-image:linear-gradient(90deg,var(--red),var(--gold),transparent) 1;
+    padding-bottom:3px;
+  }
+  .sec-sub{font-size:12px;color:var(--ink-soft);font-weight:700;margin-top:3px}
+  .sec-count{
+    margin-left:auto;flex:none;font-weight:800;font-size:13px;color:var(--red-deep);
+    background:var(--gold-pale);border:2px solid var(--gold-soft);border-radius:999px;padding:5px 13px;
+  }
+  .sec-bar{height:8px;border-radius:999px;background:var(--gold-pale);border:1px solid var(--line);overflow:hidden;margin:0 4px 12px}
+  .sec-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+
+  ul.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  li.item{
+    background:var(--card);border:2px solid var(--line);border-radius:16px;
+    padding:10px 12px 12px;box-shadow:var(--shadow-sm);
+    transition:opacity .3s,border-color .3s,background .3s;
+  }
+  li.item.done{background:var(--card-soft);border-color:var(--pine-soft)}
+  .item-main{display:flex;align-items:center;gap:4px}
+  label.check-wrap{
+    display:flex;align-items:center;gap:11px;flex:1;min-width:0;cursor:pointer;
+    padding:5px 4px;min-height:44px;border-radius:12px;
+  }
+  label.check-wrap input[type=checkbox]{
+    appearance:none;-webkit-appearance:none;flex:none;margin:0;cursor:pointer;
+    width:32px;height:32px;border-radius:50%;border:2.5px solid var(--gold);
+    background:var(--card);display:grid;place-items:center;transition:all .18s;
+  }
+  label.check-wrap input[type=checkbox]:checked{
+    background:radial-gradient(circle at 38% 34%,#ef5a4a,var(--red) 55%,var(--red-deep));
+    border-color:var(--red-deep);
+    transform:rotate(-7deg) scale(1.07);
+    box-shadow:0 2px 7px rgba(184,31,38,.35);
+  }
+  label.check-wrap input[type=checkbox]:checked::after{
+    content:"済";color:#fff;font-size:15px;font-weight:800;line-height:1;
+    font-family:var(--mincho);
+  }
+  label.check-wrap input[type=checkbox]:focus-visible{outline:3px solid var(--gold-soft);outline-offset:2px}
+  .item-text{font-size:16px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+  li.item.done .item-text{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red);opacity:.45}
+  .done-badge{
+    display:none;flex:none;font-size:11px;font-weight:800;color:var(--pine);
+    background:var(--pine-soft);border-radius:999px;padding:3px 9px;
+  }
+  li.item.done .done-badge{display:inline-block}
+  .del-btn{
+    flex:none;width:38px;height:38px;border:none;background:transparent;cursor:pointer;
+    color:var(--ink-soft);font-size:17px;border-radius:12px;font-family:inherit;font-weight:800;
+    display:grid;place-items:center;opacity:.55;
+  }
+  .del-btn:active{background:var(--red-pale);opacity:1}
+  .del-btn.confirm{
+    width:auto;padding:0 12px;background:#d92b2b;color:#fff;font-size:12.5px;opacity:1;border-radius:999px;
+  }
+  .item-fields{display:flex;gap:8px;margin:4px 2px 0 47px}
+  .field{position:relative;min-width:0}
+  .field.assignee{flex:0 0 34%}
+  .field.note{flex:1}
+  .field .f-icon{
+    position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none;opacity:.8;
+  }
+  .field input{
+    width:100%;font:inherit;font-size:14px;font-weight:500;color:var(--ink);
+    background:var(--input-bg);border:1.5px solid var(--line);border-radius:12px;
+    padding:9px 10px 9px 30px;min-height:40px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .field input::placeholder{color:var(--ink-soft);opacity:.8;font-size:13px}
+  .field input:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-pale)}
+  li.item.done .item-fields{opacity:.55}
+  .empty{
+    text-align:center;color:var(--ink-soft);font-weight:700;font-size:14px;
+    background:var(--card-soft);border:2px dashed var(--gold-soft);border-radius:16px;padding:22px 14px;
+  }
+
+  /* ---------- add form ---------- */
+  .add-card{
+    margin-top:32px;border:2px solid var(--gold);border-radius:18px;
+    padding:20px 18px 18px;box-shadow:var(--shadow);
+    background:
+      linear-gradient(90deg,var(--red),var(--gold),var(--red)) top/100% 5px no-repeat,
+      var(--card);
+  }
+  .add-title{margin:0 0 4px;font-family:var(--mincho);font-size:17px;font-weight:800;letter-spacing:.04em}
+  .add-hint{margin:0 0 13px;font-size:12.5px;color:var(--ink-soft);font-weight:500}
+  .cat-pills{display:flex;gap:8px;margin-bottom:11px}
+  .cat-pills label{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+    font-weight:800;font-size:14.5px;padding:11px 8px;min-height:46px;border-radius:999px;
+    border:2px solid var(--line);background:var(--card-soft);color:var(--ink-soft);transition:all .15s;
+  }
+  .cat-pills input{position:absolute;opacity:0;pointer-events:none}
+  .cat-pills label:has(input:checked){
+    background:linear-gradient(145deg,#ef5a4a,var(--red-deep));border-color:var(--gold);color:#fff;
+    box-shadow:0 4px 14px rgba(184,31,38,.35);
+  }
+  .add-row{display:flex;gap:8px}
+  .add-row input[type=text]{
+    flex:1;min-width:0;font:inherit;font-size:15px;font-weight:500;color:var(--ink);
+    background:var(--input-bg);border:1.5px solid var(--line);border-radius:14px;
+    padding:11px 14px;min-height:48px;outline:none;
+  }
+  .add-row input[type=text]:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-pale)}
+  .add-row input[type=text]::placeholder{color:var(--ink-soft);opacity:.8}
+  .add-btn{
+    flex:none;font:inherit;font-weight:800;font-size:15px;cursor:pointer;color:#fff;
+    border:1.5px solid var(--gold);
+    background:linear-gradient(145deg,#ef5a4a,var(--red-deep));border-radius:14px;
+    padding:11px 20px;min-height:48px;box-shadow:0 4px 14px rgba(184,31,38,.35);
+  }
+  .add-btn:active{transform:scale(.96)}
+
+  footer{text-align:center;margin-top:32px;font-size:12.5px;color:var(--ink-soft);font-weight:500;line-height:1.9}
+  footer .f-deco{color:var(--gold);letter-spacing:.4em;font-size:14px}
+  .loading{text-align:center;padding:34px 10px;color:var(--ink-soft);font-weight:800;font-size:15px}
+  .loading .spin{display:inline-block;animation:wiggle 1s infinite;font-size:26px}
+  @keyframes wiggle{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+
+  @media (max-width:420px){
+    .item-fields{margin-left:2px}
+    .field.assignee{flex-basis:38%}
+    .item-text{font-size:15.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="deco" aria-hidden="true">🎍 ❀ 🪭 ❀ 🎍</div>
+    <h1>🎍 <span class="date">12/30</span>までにしたいこと 🎍</h1>
+    <svg class="mizuhiki" viewBox="0 0 230 36" aria-hidden="true"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M6 15 H76" stroke="#d92b2b"/><path d="M6 21 H76" stroke="#c9a227"/><path d="M154 15 H224" stroke="#d92b2b"/><path d="M154 21 H224" stroke="#c9a227"/><ellipse cx="115" cy="18" rx="34" ry="14" stroke="#d92b2b"/><ellipse cx="115" cy="18" rx="25" ry="10" stroke="#c9a227"/><ellipse cx="115" cy="18" rx="16" ry="6" stroke="#2e7d5b"/></g></svg>
+    <p class="subtitle"><b>🏠 別店舗の分だよ</b><br>終わったらチェックして、どんどん消していこうね🎍<br>チェックは<b>みんなの画面にそのまま反映</b>されるよ♩</p>
+  </header>
+
+  <div class="progress-card">
+    <div class="progress-top">
+      <span class="progress-label">🌅 ぜんぶの進み具合</span>
+      <span class="progress-num"><span class="big" id="doneCount">–</span> / <span id="totalCount">–</span> 完了</span>
+    </div>
+    <div class="bar">
+      <div class="bar-fill" id="barFill"></div>
+      <div class="bar-heart" id="barHeart" style="left:2%">🌅</div>
+    </div>
+    <p class="progress-msg" id="progressMsg">読み込み中だよ…</p>
+    <div class="status-row">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText" aria-live="polite">読み込み中…</span>
+      <button type="button" class="mini-btn" id="retryBtn" hidden>もう一度ためす</button>
+      <button type="button" class="mini-btn" id="refreshBtn">🔄 更新</button>
+      <label class="hide-done"><input type="checkbox" id="hideDone"> 終わったのを隠す</label>
+    </div>
+  </div>
+
+  <div class="all-done" id="allDone">
+    🎍 ぜんぶ終わったよ！おつかれさま 🎍
+    <p>12/30までにピカピカだね✨ いいお正月を迎えられそう🎍 ゆっくり休んでね</p>
+  </div>
+
+  <div id="sections">
+    <div class="loading"><span class="spin">🎍</span><br>リストを読み込んでるよ…</div>
+  </div>
+
+  <form class="add-card" id="addForm">
+    <h2 class="add-title">🎍 やることを追加する</h2>
+    <p class="add-hint">思いついたらどんどん足してね♩ 担当者と備考は短めだと助かるよ（担当者10文字・備考30文字まで）</p>
+    <div class="cat-pills" role="radiogroup" aria-label="追加する場所">
+      <label><input type="radio" name="addCat" value="kitchen" checked>🍳 キッチン</label>
+      <label><input type="radio" name="addCat" value="hall">🏮 ホール</label>
+    </div>
+    <div class="add-row">
+      <input type="text" id="addText" maxlength="30" placeholder="例：換気扇の掃除" aria-label="追加する項目" autocomplete="off">
+      <button type="submit" class="add-btn">追加 🎍</button>
+    </div>
+  </form>
+
+  <footer>
+    <span class="f-deco" aria-hidden="true">❀ 🎍 ❀</span><br>
+    みんなで少しずつ進めようね<br>
+    チェック・担当者・備考は自動で保存されるよ
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var FB_BASE = "https://b3n7-4kw-default-rtdb.asia-southeast1.firebasedatabase.app";
+  function fbUrl(cat){ return FB_BASE + "/checklist/" + cat + ".json"; }
+
+  var CATS = {
+    kitchen: {
+      label: "キッチン", icon: "🍳", sub: "kitchen",
+      base: [
+        ["k1","ダクトの内側清掃"],["k2","コンロ下清掃"],["k3","鍋の底磨き"],["k4","シンク下掃除"],
+        ["k5","冷蔵庫全部掃除"],["k6","ストッカー掃除"],["k7","おしぼりウォーマーの周り下掃除"],
+        ["k8","皿置いてある場所掃除"],["k9","壁アルコール拭きあげ"],["k10","棚の掃除"],
+        ["k11","グラス干してるところ掃除"],["k12","使用済みおしぼり入れるところらへん金だわしで掃除"],
+        ["k13","ドリ場・サラダ場掃き掃除&ブラシで掃除"]
+      ]
+    },
+    hall: {
+      label: "ホール", icon: "🏮", sub: "hall",
+      base: [
+        ["h1","電球拭きあげ"],["h2","トイレ掃除(床と壁磨く)"],["h3","入り口付近洗剤を使って掃除"],
+        ["h4","階段掃除"],["h5","靴箱掃除"],["h6","入り口の提灯掃除"],["h7","電球の付け替え"],
+        ["h8","埃溜まってるところ掃除"],["h9","6,7,8卓下整理整頓"],["h10","エアコンフィルター"],
+        ["h11","床掃除"],["h12","レジ周り整理整頓"]
+      ]
+    }
+  };
+  var CAT_KEYS = ["kitchen","hall"];
+
+  function emptyData(){ return {s:{}, a:[], d:[]}; }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function normalize(data){
+    var out = emptyData();
+    if(!data || typeof data !== "object") return out;
+    if(data.s && typeof data.s === "object" && !Array.isArray(data.s)){
+      Object.keys(data.s).forEach(function(k){
+        var v = data.s[k];
+        if(Array.isArray(v)){
+          out.s[k] = [v[0] ? 1 : 0, String(v[1] || "").slice(0,10), String(v[2] || "").slice(0,30)];
+        }
+      });
+    }
+    if(Array.isArray(data.a)){
+      data.a.forEach(function(it){
+        if(Array.isArray(it) && it[0] && it[1]) out.a.push([String(it[0]), String(it[1]).slice(0,30)]);
+      });
+    }
+    if(Array.isArray(data.d)){
+      data.d.forEach(function(id){ if(id) out.d.push(String(id)); });
+    }
+    return out;
+  }
+
+  /* ---------- ops（フィールド単位の差分） ----------
+     base→local の差分を「操作」の列に変換し、別の土台（remote等）に重ね直す（リベース）。
+     s は [完了, 担当者, 備考] の要素ごとに比べるので、同じ項目を別々の欄だけ
+     触った同士でも消し合わない。 */
+  var EMPTY_STATE = [0,"",""];
+  function diffOps(from,to){
+    var ops = [], ids = {};
+    Object.keys(from.s).concat(Object.keys(to.s)).forEach(function(k){ ids[k]=1; });
+    Object.keys(ids).forEach(function(id){
+      var f = from.s[id] || EMPTY_STATE, t = to.s[id] || EMPTY_STATE;
+      for(var i=0;i<3;i++) if(f[i] !== t[i]) ops.push({k:"s", id:id, i:i, v:t[i]});
+    });
+    var fa = {}, ta = {};
+    from.a.forEach(function(p){ fa[p[0]]=1; });
+    to.a.forEach(function(p){ ta[p[0]]=1; });
+    to.a.forEach(function(p){ if(!fa[p[0]]) ops.push({k:"a+", p:p}); });
+    from.a.forEach(function(p){ if(!ta[p[0]]) ops.push({k:"a-", id:p[0]}); });
+    to.d.forEach(function(id){ if(from.d.indexOf(id)<0) ops.push({k:"d+", id:id}); });
+    from.d.forEach(function(id){ if(to.d.indexOf(id)<0) ops.push({k:"d-", id:id}); });
+    return ops;
+  }
+  function applyOps(data, ops, cat){
+    var o = clone(data);
+    ops.forEach(function(op){
+      if(op.k === "s"){
+        var c = (o.s[op.id] || EMPTY_STATE).slice();
+        c[op.i] = op.v;
+        if(!c[0] && !c[1] && !c[2]) delete o.s[op.id]; else o.s[op.id] = c;
+      }
+      else if(op.k === "a+"){ if(!o.a.some(function(q){ return q[0]===op.p[0]; })) o.a.push(clone(op.p)); }
+      else if(op.k === "a-"){ o.a = o.a.filter(function(q){ return q[0]!==op.id; }); }
+      else if(op.k === "d+"){ if(o.d.indexOf(op.id)<0) o.d.push(op.id); }
+      else if(op.k === "d-"){ o.d = o.d.filter(function(x){ return x!==op.id; }); }
+    });
+    // 存在しない項目の状態は捨てる（孤児のお掃除）
+    var valid = {};
+    CATS[cat].base.forEach(function(p){ valid[p[0]]=1; });
+    o.d.forEach(function(id){ delete valid[id]; });
+    o.a.forEach(function(p){ valid[p[0]]=1; });
+    Object.keys(o.s).forEach(function(k){ if(!valid[k]) delete o.s[k]; });
+    return o;
+  }
+
+  // local = 画面の状態 / base = 最後にサーバーと合っていた状態
+  var local = {kitchen: emptyData(), hall: emptyData()};
+  var base  = {kitchen: emptyData(), hall: emptyData()};
+  var loadedCats = {kitchen:false, hall:false};   // カテゴリ別の読み込み状態（保存失敗とは分けて持つ）
+  var loadErrCats = {kitchen:false, hall:false};
+  var refreshFailed = false;                      // 更新ボタン等での再取得が失敗したか
+  var saving = {};        // cat -> bool
+  var saveTimers = {};
+  var failedCats = {};    // cat -> bool（保存の失敗）
+  var retryN = {};        // cat -> 保存の連続失敗回数
+  var retryTimers = {};   // cat -> 自動リトライのタイマー
+  var fetchSeq = {kitchen:0, hall:0};     // GETの通し番号
+  var appliedSeq = {kitchen:0, hall:0};   // 適用済みのGET番号（これより古い応答は捨てる）
+  var hideDone = false;
+  var confirmDeleteId = null;
+  var confirmTimer = null;
+  var renderPending = false;
+  var composing = false;
+
+  var sectionsEl = document.getElementById("sections");
+  var statusDot = document.getElementById("statusDot");
+  var statusText = document.getElementById("statusText");
+  var retryBtn = document.getElementById("retryBtn");
+
+  function anyLoaded(){ return CAT_KEYS.some(function(c){ return loadedCats[c]; }); }
+  function allLoaded(){ return CAT_KEYS.every(function(c){ return loadedCats[c]; }); }
+
+  function setStatus(kind, text){
+    statusDot.className = "status-dot" + (kind === "saving" ? " saving" : kind === "error" ? " error" : "");
+    statusText.textContent = text;
+    retryBtn.hidden = !(kind === "error");
+  }
+  function refreshStatus(){
+    var anySaving = CAT_KEYS.some(function(c){ return saving[c]; });
+    var anySaveFailed = CAT_KEYS.some(function(c){ return failedCats[c]; });
+    var anyLoadErr = CAT_KEYS.some(function(c){ return !loadedCats[c] && loadErrCats[c]; });
+    if(anySaving) setStatus("saving", "保存中…");
+    else if(anySaveFailed) setStatus("error", "保存できなかったよ🥺 電波を確認してね");
+    else if(anyLoadErr) setStatus("error", "読み込めなかったよ🥺 もう一度ためしてね");
+    else if(refreshFailed) setStatus("error", "更新できなかったよ🥺 電波を確認してね");
+    else if(allLoaded()) setStatus("ok", "保存済み ✓ みんなと共有中");
+    else setStatus("saving", "読み込み中…");
+  }
+
+  function itemsOf(cat){
+    var st = local[cat];
+    var deleted = {};
+    st.d.forEach(function(id){ deleted[id] = true; });
+    var items = [];
+    CATS[cat].base.forEach(function(pair){
+      if(!deleted[pair[0]]) items.push({id: pair[0], text: pair[1], added:false});
+    });
+    st.a.forEach(function(pair){
+      items.push({id: pair[0], text: pair[1], added:true});
+    });
+    return items;
+  }
+  function stateOf(cat, id){
+    return local[cat].s[id] || [0,"",""];
+  }
+  function setItemState(cat, id, done, assignee, note){
+    if(!done && !assignee && !note){
+      delete local[cat].s[id];
+    }else{
+      local[cat].s[id] = [done ? 1 : 0, assignee, note];
+    }
+    persistPending();
+  }
+  function isClean(cat){
+    return diffOps(base[cat], local[cat]).length === 0;
+  }
+
+  /* ---------------- 未保存データの保護（localStorage） ---------------- */
+  var PENDING_KEY = "checklist2-pending-v1";
+  function persistPending(){
+    try{
+      var out = {}, any = false;
+      CAT_KEYS.forEach(function(cat){
+        if(!isClean(cat)){ out[cat] = {base: base[cat], local: local[cat]}; any = true; }
+      });
+      if(any) localStorage.setItem(PENDING_KEY, JSON.stringify(out));
+      else localStorage.removeItem(PENDING_KEY);
+    }catch(e){ /* 保存できなくても本処理は続ける */ }
+  }
+  function readPending(){
+    try{
+      var raw = localStorage.getItem(PENDING_KEY);
+      if(!raw) return null;
+      var obj = JSON.parse(raw);
+      if(!obj || typeof obj !== "object") return null;
+      var out = {};
+      CAT_KEYS.forEach(function(cat){
+        var p = obj[cat];
+        if(p && p.base && p.local) out[cat] = {base: normalize(p.base), local: normalize(p.local)};
+      });
+      return Object.keys(out).length ? out : null;
+    }catch(e){ return null; }
+  }
+  var pendingData = readPending();   // 前回閉じたときに残っていた未保存分
+
+  /* ---------------- rendering ---------------- */
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function isTyping(){
+    var a = document.activeElement;
+    return a && a.tagName === "INPUT" && a.type === "text";
+  }
+  // 入力中・IME変換中は再描画を保留し、フォーカスが外れたら保留分を描く
+  function requestRender(){
+    if(isTyping() || composing){ renderPending = true; return; }
+    renderPending = false;
+    render();
+  }
+  document.addEventListener("focusout", function(){
+    setTimeout(function(){
+      if(renderPending && !isTyping() && !composing){
+        renderPending = false;
+        render();
+      }
+    }, 0);
+  });
+
+  function render(){
+    sectionsEl.innerHTML = "";
+    var totalAll = 0, doneAll = 0;
+
+    CAT_KEYS.forEach(function(cat){
+      var sec = el("section");
+      var head = el("div","sec-head");
+      head.appendChild(el("div","sec-icon",CATS[cat].icon));
+      var titleWrap = el("div");
+      titleWrap.appendChild(el("h2","sec-title",CATS[cat].label));
+
+      if(!loadedCats[cat]){
+        // まだ読み込めていないカテゴリは、項目の代わりに状態だけ出す
+        titleWrap.appendChild(el("div","sec-sub",
+          loadErrCats[cat] ? "読み込めなかったよ🥺" : "読み込み中…"));
+        head.appendChild(titleWrap);
+        head.appendChild(el("span","sec-count","– / –"));
+        sec.appendChild(head);
+        var secBar0 = el("div","sec-bar");
+        secBar0.appendChild(el("div","sec-bar-fill"));
+        sec.appendChild(secBar0);
+        sec.appendChild(el("div","empty",
+          loadErrCats[cat] ? "🥺 読み込めなかったよ。上の「もう一度ためす」ボタンで読み直してね" : "🎍 読み込んでるよ…"));
+        sectionsEl.appendChild(sec);
+        return;
+      }
+
+      var items = itemsOf(cat);
+      var doneCount = items.filter(function(it){ return stateOf(cat,it.id)[0]; }).length;
+      totalAll += items.length;
+      doneAll += doneCount;
+
+      titleWrap.appendChild(el("div","sec-sub",
+        items.length === 0 ? "項目はないよ" :
+        doneCount === items.length ? "ぜんぶ終わったよ🎉" : "あと " + (items.length - doneCount) + " こだよ"));
+      head.appendChild(titleWrap);
+      head.appendChild(el("span","sec-count", doneCount + " / " + items.length + " 完了"));
+      sec.appendChild(head);
+
+      var secBar = el("div","sec-bar");
+      var secFill = el("div","sec-bar-fill");
+      secFill.style.width = (items.length ? Math.round(doneCount/items.length*100) : 0) + "%";
+      secBar.appendChild(secFill);
+      sec.appendChild(secBar);
+
+      var visible = items.filter(function(it){ return !(hideDone && stateOf(cat,it.id)[0]); });
+      if(visible.length === 0){
+        sec.appendChild(el("div","empty",
+          items.length === 0 ? "❀ 項目はないよ。下から追加できるよ" : "🎉 ここの分はぜんぶ終わったよ！"));
+      }else{
+        var ul = el("ul","items");
+        visible.forEach(function(it){ ul.appendChild(renderItem(cat, it)); });
+        sec.appendChild(ul);
+      }
+      sectionsEl.appendChild(sec);
+    });
+
+    if(anyLoaded()){
+      document.getElementById("doneCount").textContent = doneAll;
+      document.getElementById("totalCount").textContent = totalAll;
+    }
+    var pct = totalAll ? Math.round(doneAll/totalAll*100) : 0;
+    document.getElementById("barFill").style.width = pct + "%";
+    document.getElementById("barHeart").style.left = Math.max(2, Math.min(98, pct)) + "%";
+    var anyLoadErr = CAT_KEYS.some(function(c){ return !loadedCats[c] && loadErrCats[c]; });
+    var msg;
+    if(!anyLoaded() && anyLoadErr) msg = "下のボタンでもう一度ためしてね🥺";
+    else if(!anyLoaded()) msg = "読み込み中だよ…";
+    else if(totalAll === 0) msg = "項目がないよ。下から追加してね❀";
+    else if(doneAll === totalAll) msg = "ぜんぶ完了！すごい！🎍✨";
+    else if(doneAll === 0) msg = "まずは1つ、チェックしてみよう💪";
+    else if(pct >= 75) msg = "もう少しで終わるよ！ラストスパート🔥";
+    else if(pct >= 50) msg = "半分超えたよ！いい調子🎍";
+    else msg = "少しずつ進んでるよ、その調子♩";
+    document.getElementById("progressMsg").textContent =
+      msg + (anyLoaded() && totalAll && doneAll < totalAll ? "（あと " + (totalAll-doneAll) + " こ）" : "");
+    document.getElementById("allDone").className =
+      "all-done" + (allLoaded() && totalAll > 0 && doneAll === totalAll ? " show" : "");
+  }
+
+  function renderItem(cat, it){
+    var st = stateOf(cat, it.id);
+    var done = !!st[0];
+    var li = el("li","item" + (done ? " done" : ""));
+
+    var main = el("div","item-main");
+    var label = el("label","check-wrap");
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = done;
+    cb.setAttribute("aria-label", it.text + " を完了にする");
+    cb.addEventListener("change", function(){
+      var cur = stateOf(cat, it.id);
+      setItemState(cat, it.id, cb.checked, cur[1], cur[2]);
+      requestRender();
+      scheduleSave(cat, true);
+    });
+    label.appendChild(cb);
+    label.appendChild(el("span","item-text", it.text));
+    main.appendChild(label);
+    main.appendChild(el("span","done-badge","完了 ✓"));
+
+    var delKey = cat + ":" + it.id;
+    var del = el("button","del-btn" + (confirmDeleteId === delKey ? " confirm" : ""),
+                 confirmDeleteId === delKey ? "消す？" : "✕");
+    del.type = "button";
+    del.setAttribute("data-del", delKey);
+    del.setAttribute("aria-label", it.text + " を削除");
+    del.addEventListener("click", function(){
+      if(confirmDeleteId === delKey){
+        confirmDeleteId = null;
+        clearTimeout(confirmTimer);
+        deleteItem(cat, it);
+      }else{
+        // 確認表示は全体を描き直さず、このボタンだけ切り替える（入力中の欄を壊さないため）
+        var prev = sectionsEl.querySelector('[data-del="' + confirmDeleteId + '"]');
+        if(prev){ prev.className = "del-btn"; prev.textContent = "✕"; }
+        confirmDeleteId = delKey;
+        del.className = "del-btn confirm";
+        del.textContent = "消す？";
+        clearTimeout(confirmTimer);
+        confirmTimer = setTimeout(function(){
+          if(confirmDeleteId === delKey){
+            confirmDeleteId = null;
+            var btn = sectionsEl.querySelector('[data-del="' + delKey + '"]');
+            if(btn){ btn.className = "del-btn"; btn.textContent = "✕"; }
+          }
+        }, 3000);
+      }
+    });
+    main.appendChild(del);
+    li.appendChild(main);
+
+    var fields = el("div","item-fields");
+    fields.appendChild(makeField(cat, it, "assignee", "👤", "担当者", st[1], 10));
+    fields.appendChild(makeField(cat, it, "note", "📝", "備考", st[2], 30));
+    li.appendChild(fields);
+    return li;
+  }
+
+  function makeField(cat, it, kind, icon, placeholder, value, maxLen){
+    var wrap = el("div","field " + kind);
+    wrap.appendChild(el("span","f-icon", icon));
+    var input = document.createElement("input");
+    input.type = "text";
+    input.value = value;
+    input.maxLength = maxLen;
+    input.placeholder = placeholder;
+    input.setAttribute("aria-label", it.text + " の" + placeholder);
+    input.autocomplete = "off";
+    function applyValue(){
+      var cur = stateOf(cat, it.id);
+      if(kind === "assignee") setItemState(cat, it.id, cur[0], input.value, cur[2]);
+      else setItemState(cat, it.id, cur[0], cur[1], input.value);
+    }
+    input.addEventListener("input", function(e){
+      if(e.isComposing) return;   // IME変換中は状態も保存予約も触らない
+      applyValue();
+      scheduleSave(cat, false);
+    });
+    input.addEventListener("compositionstart", function(){ composing = true; });
+    input.addEventListener("compositionend", function(){
+      composing = false;
+      applyValue();
+      scheduleSave(cat, false);
+      setTimeout(function(){
+        if(renderPending && !isTyping() && !composing){
+          renderPending = false;
+          render();
+        }
+      }, 0);
+    });
+    input.addEventListener("blur", function(){
+      var trimmed = input.value.trim();
+      if(trimmed !== input.value){
+        input.value = trimmed;
+        applyValue();
+      }
+      scheduleSave(cat, true);
+    });
+    wrap.appendChild(input);
+    return wrap;
+  }
+
+  function deleteItem(cat, it){
+    if(it.added){
+      local[cat].a = local[cat].a.filter(function(p){ return p[0] !== it.id; });
+    }else if(local[cat].d.indexOf(it.id) === -1){
+      local[cat].d.push(it.id);
+    }
+    delete local[cat].s[it.id];
+    persistPending();
+    requestRender();
+    scheduleSave(cat, true);
+  }
+
+  /* ---------------- sync ---------------- */
+  function fetchCat(cat){
+    var seq = ++fetchSeq[cat];
+    return fetch(fbUrl(cat), {cache:"no-store"}).then(function(res){
+      if(!res.ok) throw new Error("GET " + res.status);
+      return res.json();
+    }).then(function(val){
+      var data;
+      if(val === null || val === undefined) data = normalize(null);
+      else{
+        var parsed = (typeof val === "string") ? JSON.parse(val) : val;
+        data = normalize(parsed);
+      }
+      return {seq: seq, data: data};
+    });
+  }
+
+  function putCat(cat, data, keepalive){
+    return fetch(fbUrl(cat), {
+      method: "PUT",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(JSON.stringify(data)),
+      keepalive: !!keepalive
+    }).then(function(res){
+      if(!res.ok) throw new Error("PUT " + res.status);
+      return data;
+    });
+  }
+
+  // スキップせず常にリベースする: remote を土台に、自分の未保存分（base→local の ops）を重ねる
+  function loadAll(isFirst){
+    return Promise.all(CAT_KEYS.map(function(cat){
+      return fetchCat(cat).then(function(r){
+        if(r.seq < appliedSeq[cat]) return true;   // 適用済みより古い応答は捨てる
+        appliedSeq[cat] = r.seq;
+        var remote = r.data;
+        var wasLoaded = loadedCats[cat];
+        local[cat] = applyOps(remote, diffOps(base[cat], local[cat]), cat);
+        base[cat] = clone(remote);
+        loadedCats[cat] = true;
+        loadErrCats[cat] = false;
+        if(!wasLoaded && pendingData && pendingData[cat]){
+          // 前回閉じたときに残っていた未保存分を復元して、保存を始める
+          var pend = pendingData[cat];
+          delete pendingData[cat];
+          local[cat] = applyOps(remote, diffOps(pend.base, pend.local), cat);
+          persistPending();
+          if(!isClean(cat)) scheduleSave(cat, true);
+        }
+        return true;
+      }).catch(function(){
+        loadErrCats[cat] = true;
+        return false;
+      });
+    })).then(function(results){
+      var ok = results.some(Boolean);
+      if(!isFirst) refreshFailed = results.some(function(r){ return !r; });
+      requestRender();
+      refreshStatus();
+      return ok;
+    });
+  }
+
+  function saveCat(cat, keepalive){
+    if(saving[cat]){ scheduleSave(cat, false); return; }
+    if(isClean(cat)){ persistPending(); refreshStatus(); return; }
+    saving[cat] = true;
+    refreshStatus();
+    var sent = clone(local[cat]);       // 送信時点のスナップショット
+    var sentBase = clone(base[cat]);    // 検証用
+    var getSeq = 0;
+    fetchCat(cat).then(function(r){
+      getSeq = r.seq;
+      var merged = applyOps(r.data, diffOps(sentBase, sent), cat);
+      return putCat(cat, merged, keepalive).then(function(){ return merged; });
+    }).then(function(merged){
+      if(getSeq > appliedSeq[cat]) appliedSeq[cat] = getSeq;
+      base[cat] = clone(merged);
+      failedCats[cat] = false;
+      retryN[cat] = 0;
+      clearTimeout(retryTimers[cat]);
+      saving[cat] = false;
+      // 保存中に増えた自分の編集だけを、確定した merged の上に載せ直す
+      var later = diffOps(sent, local[cat]);
+      local[cat] = applyOps(merged, later, cat);
+      persistPending();
+      if(later.length) scheduleSave(cat, false);
+      requestRender();
+      refreshStatus();
+      verifyAfterSave(cat, sent, sentBase, 0);
+    }).catch(function(){
+      saving[cat] = false;
+      failedCats[cat] = true;
+      persistPending();
+      refreshStatus();
+      scheduleRetry(cat);
+    });
+  }
+
+  // 保存直後に少しずらして読み直し、ほぼ同時の保存で自分の変更が
+  // 全文置換に巻き込まれて消されていたら、入れ直して再保存する（最大3ラウンド）。
+  function verifyAfterSave(cat, sentLocal, sentBase, tries){
+    if(tries >= 3) return;
+    setTimeout(function(){
+      fetchCat(cat).then(function(r){
+        if(r.seq < appliedSeq[cat]) return;   // 古い応答は相手にしない
+        var fix = applyOps(r.data, diffOps(sentBase, sentLocal), cat);
+        if(JSON.stringify(fix) === JSON.stringify(r.data)) return;
+        return putCat(cat, fix, false).then(function(){
+          if(r.seq > appliedSeq[cat]) appliedSeq[cat] = r.seq;
+          if(!saving[cat]){
+            var later = diffOps(base[cat], local[cat]);
+            base[cat] = clone(fix);
+            local[cat] = applyOps(fix, later, cat);
+            persistPending();
+            requestRender();
+            refreshStatus();
+          }
+          verifyAfterSave(cat, sentLocal, sentBase, tries + 1);
+        });
+      }).catch(function(){ /* 検証できないときは次回の再取得に任せる */ });
+    }, 1500 + Math.random() * 1500);
+  }
+
+  // 保存に失敗したら、間隔を空けながら自動で再試行する（2s→5s→15s→30s上限）
+  function scheduleRetry(cat){
+    retryN[cat] = (retryN[cat] || 0) + 1;
+    var delays = [2000, 5000, 15000, 30000];
+    var delay = delays[Math.min(retryN[cat] - 1, delays.length - 1)];
+    clearTimeout(retryTimers[cat]);
+    retryTimers[cat] = setTimeout(function(){
+      if(!isClean(cat) && !saving[cat]) saveCat(cat);
+    }, delay);
+  }
+
+  function scheduleSave(cat, immediate){
+    clearTimeout(saveTimers[cat]);
+    if(immediate){
+      saveCat(cat);
+    }else{
+      setStatus("saving","入力中…まもなく保存するよ");
+      saveTimers[cat] = setTimeout(function(){ saveCat(cat); }, 800);
+    }
+  }
+
+  // 画面が隠れる・閉じるときは、保留タイマーを止めて即時保存する（keepalive付き）
+  function flushSaves(){
+    CAT_KEYS.forEach(function(cat){
+      clearTimeout(saveTimers[cat]);
+      if(!isClean(cat) && !saving[cat]) saveCat(cat, true);
+      else persistPending();
+    });
+  }
+
+  retryBtn.addEventListener("click", function(){
+    refreshFailed = false;
+    loadAll(false);   // 未ロードのカテゴリも含めて読み直す
+    CAT_KEYS.forEach(function(cat){
+      if(failedCats[cat] && !isClean(cat) && !saving[cat]) saveCat(cat);
+    });
+    refreshStatus();
+  });
+  document.getElementById("refreshBtn").addEventListener("click", function(){
+    setStatus("saving","更新中…");
+    refreshFailed = false;
+    loadAll(false);
+  });
+  document.getElementById("hideDone").addEventListener("change", function(e){
+    hideDone = e.target.checked;
+    requestRender();
+  });
+
+  /* ---------------- add item ---------------- */
+  document.getElementById("addForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var input = document.getElementById("addText");
+    var text = input.value.trim();
+    if(!text){ input.focus(); return; }
+    var cat = document.querySelector('input[name="addCat"]:checked').value;
+    var id;
+    do{
+      id = "x" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    }while(local[cat].a.some(function(p){ return p[0]===id; }));
+    local[cat].a.push([id, text.slice(0,30)]);
+    persistPending();
+    input.value = "";
+    requestRender();
+    scheduleSave(cat, true);
+    input.focus();
+  });
+
+  /* 保存先の無料枠を守るため、定期的な自動更新はしない。戻った時と更新ボタンで再取得する */
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden"){
+      flushSaves();
+    }else if(document.visibilityState === "visible"){
+      CAT_KEYS.forEach(function(cat){
+        if(failedCats[cat] && !isClean(cat) && !saving[cat]) saveCat(cat);
+      });
+      loadAll(false);
+    }
+  });
+  window.addEventListener("pagehide", flushSaves);
+  window.addEventListener("online", function(){
+    CAT_KEYS.forEach(function(cat){
+      if(!isClean(cat) && !saving[cat]){
+        failedCats[cat] = false;
+        saveCat(cat);
+      }
+    });
+    refreshStatus();
+  });
+
+  render();
+  loadAll(true);
+})();
+</script>
+</body>
+</html>
